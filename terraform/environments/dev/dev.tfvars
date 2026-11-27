@@ -2,9 +2,9 @@
 aws_region          = "ap-south-1"
 environment         = "dev"
 name_prefix         = "cloudops-dev"
-owner_tag           = "cloudops-learner"
+owner_tag           = "hitachi600"
 ecr_repository_name = "cloudops-api"
-github_owner        = "<your-github-username>"
+github_owner        = "hitachi600"
 github_repo         = "cloudops-app"
 allowed_branch      = "main"
 
