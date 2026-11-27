@@ -1,0 +1,4 @@
+# Example variables for bootstrapping the Terraform remote state bucket.
+# Replace <your-unique-suffix> (e.g. your AWS account ID) before applying.
+aws_region        = "ap-south-1"
+state_bucket_name = "cloudops-tfstate-<your-unique-suffix>"

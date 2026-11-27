@@ -1,0 +1,15 @@
+# ==============================================================================
+# Trivy shared security policy reference for CloudOps Platform
+# ==============================================================================
+severity:
+  - HIGH
+  - CRITICAL
+
+vulnerability:
+  ignore-unfixed: true
+
+scan:
+  skip-dirs:
+    - .venv
+    - .git
+    - .terraform

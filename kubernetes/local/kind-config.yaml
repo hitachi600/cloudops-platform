@@ -1,0 +1,16 @@
+# Kind cluster configuration for CloudOps local Kubernetes & GitOps testing
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: cloudops-local
+nodes:
+  - role: control-plane
+    extraPortMappings:
+      # Exposes cloudops-app Service NodePort 30080 directly on http://127.0.0.1:8080
+      - containerPort: 30080
+        hostPort: 8080
+        protocol: TCP
+      # Exposes Grafana or ArgoCD NodePort if mapped to 30300
+      - containerPort: 30300
+        hostPort: 30300
+        protocol: TCP
+  - role: worker

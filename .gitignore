@@ -1,0 +1,34 @@
+# Secrets and environment files
+.env
+.env.*
+*.pem
+*.key
+*.crt
+
+# Terraform state and local cache
+*.tfstate
+*.tfstate.*
+.terraform/
+.terraform.lock.hcl.backup
+tfplan
+*.tfplan
+
+# Kubernetes credentials
+kubeconfig
+*.kubeconfig
+
+# Python virtual environments and cache
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# OS and IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Independent Git repositories (pushed separately to GitHub for true GitOps separation)
+cloudops-app/
+cloudops-gitops/
