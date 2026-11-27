@@ -5,25 +5,25 @@
   "panels": [
     {
       "id": 1,
-      "title": "HTTP Request Rate (req/s)",
+      "title": "HTTP Request Rate by Method & Status (req/s)",
       "type": "timeseries",
       "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 },
       "targets": [
         {
-          "expr": "sum by (endpoint, status) (rate(http_requests_total[1m]))",
-          "legendFormat": "{{endpoint}} ({{status}})"
+          "expr": "sum by (method, endpoint, status) (rate(http_requests_total[5m]))",
+          "legendFormat": "{{method}} {{endpoint}} ({{status}})"
         }
       ]
     },
     {
       "id": 2,
-      "title": "HTTP Error Rate (4xx / 5xx)",
+      "title": "Application Error Count Rate (cloudops_http_errors_total)",
       "type": "timeseries",
       "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 },
       "targets": [
         {
-          "expr": "sum by (status) (rate(http_requests_total{status=~\"[45]..\"}[1m]))",
-          "legendFormat": "HTTP {{status}}"
+          "expr": "sum by (method, status) (rate(cloudops_http_errors_total[5m]))",
+          "legendFormat": "{{method}} HTTP {{status}}"
         }
       ]
     },
@@ -43,7 +43,7 @@
       "id": 4,
       "title": "Available Pods (cloudops-dev)",
       "type": "stat",
-      "gridPos": { "h": 4, "w": 6, "x": 12, "y": 8 },
+      "gridPos": { "h": 4, "w": 4, "x": 12, "y": 8 },
       "targets": [
         {
           "expr": "sum(kube_deployment_status_replicas_available{namespace=\"cloudops-dev\"})"
@@ -52,9 +52,20 @@
     },
     {
       "id": 5,
+      "title": "Max App Uptime (seconds)",
+      "type": "stat",
+      "gridPos": { "h": 4, "w": 4, "x": 16, "y": 8 },
+      "targets": [
+        {
+          "expr": "max(cloudops_app_uptime_seconds)"
+        }
+      ]
+    },
+    {
+      "id": 6,
       "title": "Container Restarts (10m)",
       "type": "stat",
-      "gridPos": { "h": 4, "w": 6, "x": 18, "y": 8 },
+      "gridPos": { "h": 4, "w": 4, "x": 20, "y": 8 },
       "targets": [
         {
           "expr": "sum(increase(kube_pod_container_status_restarts_total{namespace=\"cloudops-dev\"}[10m]))"
@@ -62,25 +73,25 @@
       ]
     },
     {
-      "id": 6,
-      "title": "Pod CPU Usage (cores)",
+      "id": 7,
+      "title": "Process CPU Usage (process_cpu_seconds_total rate)",
       "type": "timeseries",
       "gridPos": { "h": 8, "w": 12, "x": 0, "y": 16 },
       "targets": [
         {
-          "expr": "sum by (pod) (rate(container_cpu_usage_seconds_total{namespace=\"cloudops-dev\",container!=\"\"}[2m]))",
+          "expr": "rate(process_cpu_seconds_total{job=\"cloudops-app\"}[5m])",
           "legendFormat": "{{pod}}"
         }
       ]
     },
     {
-      "id": 7,
-      "title": "Pod Memory Working Set (MB)",
+      "id": 8,
+      "title": "Process Resident Memory (MB)",
       "type": "timeseries",
       "gridPos": { "h": 8, "w": 12, "x": 12, "y": 16 },
       "targets": [
         {
-          "expr": "sum by (pod) (container_memory_working_set_bytes{namespace=\"cloudops-dev\",container!=\"\"}) / 1024 / 1024",
+          "expr": "process_resident_memory_bytes{job=\"cloudops-app\"} / 1024 / 1024",
           "legendFormat": "{{pod}}"
         }
       ]
@@ -88,8 +99,8 @@
   ],
   "refresh": "10s",
   "schemaVersion": 39,
-  "tags": ["cloudops", "flask", "kubernetes"],
+  "tags": ["cloudops", "flask", "kubernetes", "prometheus"],
   "title": "CloudOps API & Kubernetes Overview",
   "uid": "cloudops-api-overview",
-  "version": 1
+  "version": 2
 }
