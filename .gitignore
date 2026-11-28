@@ -11,7 +11,9 @@
 .terraform/
 .terraform.lock.hcl.backup
 tfplan
+tfplan*
 *.tfplan
+terraform/environments/*/backend.hcl
 
 # Kubernetes credentials
 kubeconfig
