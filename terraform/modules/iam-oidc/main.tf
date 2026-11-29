@@ -36,11 +36,15 @@ data "aws_iam_policy_document" "github_assume_role" {
     }
 
     # Restrict trust strictly to the specific GitHub owner/repo and branch (e.g., main).
-    # Forks, pull requests from untrusted repos, and other repositories cannot assume this role.
+    # Supports both classic ("repo:owner/repo:ref:refs/heads/main") and GitHub ID-suffixed
+    # ("repo:owner@<id>/repo@<id>:ref:refs/heads/main") OIDC sub claims.
     condition {
-      test     = "StringEquals"
+      test     = "StringLike"
       variable = "token.actions.githubusercontent.com:sub"
-      values   = ["repo:${var.github_owner}/${var.github_repo}:ref:refs/heads/${var.allowed_branch}"]
+      values = [
+        "repo:${var.github_owner}/${var.github_repo}:ref:refs/heads/${var.allowed_branch}",
+        "repo:${var.github_owner}@*/${var.github_repo}@*:ref:refs/heads/${var.allowed_branch}",
+      ]
     }
   }
 }
@@ -68,6 +72,7 @@ data "aws_iam_policy_document" "ecr_push" {
     effect = "Allow"
     actions = [
       "ecr:BatchCheckLayerAvailability",
+      "ecr:BatchGetImage",
       "ecr:CompleteLayerUpload",
       "ecr:DescribeImages",
       "ecr:GetDownloadUrlForLayer",
